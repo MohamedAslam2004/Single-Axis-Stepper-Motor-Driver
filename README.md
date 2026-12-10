@@ -1,35 +1,36 @@
 <div align="center">
  
-# ⚡ ESP32 Single-Axis Stepper Motor Driver
- 
-### A custom PCB for embedded motion control and automation
+<img src="assets/banner.svg" width="100%" alt="ESP32 Single-Axis Stepper Motor Driver"/>
  
 <br/>
  
 <img src="https://img.shields.io/badge/MCU-ESP32--WROOM--32E-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32"/>
 <img src="https://img.shields.io/badge/Driver-DRV8825-F5821F?style=for-the-badge" alt="DRV8825"/>
 <img src="https://img.shields.io/badge/EDA-KiCad-314CB0?style=for-the-badge&logo=kicad&logoColor=white" alt="KiCad"/>
-<img src="https://img.shields.io/badge/Interface-USB--C-1F6FEB?style=for-the-badge&logo=usb&logoColor=white" alt="USB-C"/>
+<img src="https://img.shields.io/badge/Interface-USB--C-090909?style=for-the-badge&logo=usb&logoColor=white" alt="USB-C"/>
  
-<img src="https://img.shields.io/badge/Supply-12--24V-success?style=flat-square" alt="Supply"/>
-<img src="https://img.shields.io/badge/Microstepping-1%2F32-blueviolet?style=flat-square" alt="Microstepping"/>
+<img src="https://img.shields.io/badge/Supply-12--24V-2EA043?style=flat-square" alt="Supply"/>
+<img src="https://img.shields.io/badge/Microstepping-1%2F32-8957E5?style=flat-square" alt="Microstepping"/>
 <img src="https://img.shields.io/badge/ERC-0%20errors-brightgreen?style=flat-square" alt="ERC"/>
 <img src="https://img.shields.io/badge/DRC-review%20pending-yellow?style=flat-square" alt="DRC"/>
-<img src="https://img.shields.io/badge/Status-Design%20Complete-informational?style=flat-square" alt="Status"/>
+<img src="https://img.shields.io/badge/Status-Design%20Complete-1F6FEB?style=flat-square" alt="Status"/>
+<img src="https://img.shields.io/badge/Firmware-Planned-lightgrey?style=flat-square" alt="Firmware"/>
  
 <br/><br/>
  
-**[Overview](#-project-overview) · [Specs](#-hardware-specifications) · [Architecture](#-hardware-architecture) · [GPIO](#-esp32-gpio-mapping) · [Limit Switches](#-limit-switch-integration) · [Verification](#-design-verification) · [Roadmap](#-roadmap)**
+**[Overview](#-project-overview) · [Gallery](#-board-gallery) · [Specs](#-hardware-specifications) · [Architecture](#-hardware-architecture) · [GPIO](#-esp32-gpio-mapping) · [Limit Switches](#-limit-switch-integration) · [Verification](#-design-verification) · [Roadmap](#-roadmap) · [Author](#-author)**
  
 </div>
  
----
+<br/>
  
 <div align="center">
-  <img src="Renders%20and%20Images/Stepper_Motor_Driver_1.png" width="90%" alt="3D render of the ESP32 single-axis stepper motor driver PCB"/>
+  <img src="Renders%20and%20Images/Stepper_Motor_Driver%201.png" width="92%" alt="3D render of the ESP32 single-axis stepper motor driver PCB"/>
   <br/>
   <sub><i>KiCad 3D render: ESP32-WROOM-32E, socketed DRV8825, 24 V input, motor output and limit-switch connectors</i></sub>
 </div>
+ 
+---
  
 ## 📸 Project Overview
  
@@ -47,9 +48,7 @@ It targets small-scale automation that needs controlled positioning, homing and 
 </tr>
 </table>
  
----
- 
-## 🎯 Design Objectives
+### 🎯 Design Objectives
  
 | | Objective |
 | :-: | :-- |
@@ -60,6 +59,49 @@ It targets small-scale automation that needs controlled positioning, homing and 
 | 🛑 | MIN / MAX limit-switch interfaces |
 | 🔋 | Integrated power-management architecture |
 | 🛠️ | Serviceability through accessible connectors and replaceable parts |
+ 
+---
+ 
+## 🖼️ Board Gallery
+ 
+<div align="center">
+  <img src="Renders%20and%20Images/Stepper_Motor_Driver.png" width="92%" alt="Top view of the PCB"/>
+  <br/>
+  <sub><b>Top view</b>: component side with labelled connectors</sub>
+</div>
+ 
+<br/>
+ 
+<table>
+<tr>
+<td align="center" width="50%">
+  <img src="Renders%20and%20Images/Stepper_Motor_Driver%201.png" alt="Angled 3D view of the PCB"/>
+  <br/><sub><b>Angled 3D view</b></sub>
+</td>
+<td align="center" width="50%">
+  <img src="Renders%20and%20Images/Stepper_Motor_Driver%202.png" alt="Bottom view of the PCB"/>
+  <br/><sub><b>Bottom view</b>: routing and through-hole pads</sub>
+</td>
+</tr>
+</table>
+ 
+### 🗺️ Connector Map
+ 
+| Ref | Label | Function |
+| :-: | :-- | :-- |
+| `J1` | 24V | Main power input (+ / −) |
+| `J2` | MOTOR | 4-pin bipolar stepper motor output |
+| `J3` | LIMIT_MIN | Minimum limit switch (3-pin screw terminal) |
+| `J4` | LIMIT_MAX | Maximum limit switch (3-pin screw terminal) |
+| `J5` | EXPANSION | 8-pin header for additional peripherals |
+| `J6` | UART | 4-pin UART header |
+| `J7` | USB-C | USB-C receptacle for programming |
+| `U1` | DRIVER | Socketed Pololu-style DRV8825 breakout |
+| `U4` | MCU | ESP32-WROOM-32E (antenna toward the board edge, over a copper keep-out) |
+| `SW1` / `BOOT1` | RESET / BOOT | Reset and boot-mode buttons |
+ 
+> [!CAUTION]
+> The board silkscreen reads **DO NOT CONNECT/DISCONNECT MOTOR WHILE POWERED!** Hot-plugging a stepper motor can destroy the driver.
  
 ---
  
@@ -98,9 +140,9 @@ It targets small-scale automation that needs controlled positioning, homing and 
 </tr>
 </table>
  
-| 📐 Board Envelope | 🖥️ Design Tool |
-| :-: | :-: |
-| ≈ **100.05 × 73.30 mm** | **KiCad** |
+| 📐 Board Envelope | 🖥️ Design Tool | 🔩 Mounting |
+| :-: | :-: | :-: |
+| ≈ **100.05 × 73.30 mm** | **KiCad** | 4 × M3 holes |
  
 ---
  
@@ -131,14 +173,14 @@ flowchart LR
 | 🔽 **Buck Converter** | LMR16020 | 24 V → 5 V conversion |
 | 🔋 **LDO** | AMS1117-3.3 | 5 V → 3.3 V regulation |
 | 🔌 **USB Interface** | CH340C | USB-to-UART communication |
-| 🛡️ **Input Protection** | SS34 | Reverse-polarity protection |
+| 🛡️ **Input Protection** | 2 A fuse, SS34, SMBJ28A TVS | Overcurrent, reverse-polarity and surge protection |
 | 🛑 **Limit Inputs** | NC switches | Homing and end-stop detection |
  
 ### ⚡ Power Architecture
  
 ```mermaid
 flowchart LR
-    IN(["24 V Input"]) --> F["Fuse"] --> RP["Reverse Polarity<br/>Protection (SS34)"] --> TVS["TVS<br/>Protection"]
+    IN(["24 V Input"]) --> F["Fuse<br/>2 A"] --> RP["Reverse Polarity<br/>Protection (SS34)"] --> TVS["TVS<br/>(SMBJ28A)"]
     TVS --> MD["⚙️ Motor Driver<br/>(DRV8825 VMOT)"]
     TVS --> BUCK["LMR16020<br/>Buck"]
     BUCK -- "5 V" --> LDO["AMS1117-3.3"]
@@ -153,6 +195,26 @@ Motor and logic sections share a **common ground net**, with placement and routi
  
 > [!IMPORTANT]
 > **Engineering note:** Final TVS selection and power-protection coordination must be verified against the DRV8825's **45 V maximum supply rating**. Regulator thermal performance and supply suitability also still require validation.
+ 
+<details>
+<summary><b>📋 Key power components from the BOM</b></summary>
+ 
+<br/>
+ 
+| Ref | Value | Role |
+| :-: | :-- | :-- |
+| `F1` | 2 A fuse (1812) | Input overcurrent protection |
+| `D1` | SS34 | Reverse-polarity protection |
+| `D2` | SMBJ28A TVS | Surge / transient protection |
+| `D3` | SS36 (60 V) | Buck converter catch diode |
+| `U2` | LMR16020PDDA | 24 V → 5 V buck regulator |
+| `L1` | 10 µH, Isat ≥ 4 A | Buck inductor |
+| `C1` | 100 µF / 50 V | Motor-supply bulk capacitor |
+| `U3` | AMS1117-3.3 | 3.3 V logic LDO |
+ 
+Full list: [`Documentation/Single-Axis-Stepper-Motor-Driver.csv`](Documentation/Single-Axis-Stepper-Motor-Driver.csv)
+ 
+</details>
  
 ---
  
@@ -192,6 +254,9 @@ Motor and logic sections share a **common ground net**, with placement and routi
 </td>
 </tr>
 </table>
+ 
+> [!NOTE]
+> GPIO34 and GPIO35 are input-only pins on the ESP32 with no internal pull-ups, which is why the limit inputs use external pull-up resistors.
  
 <details>
 <summary><b>🎛️ Motor control interface details</b></summary>
@@ -238,61 +303,13 @@ A broken or unplugged cable looks identical to a triggered limit, so the system 
  
 ## 🖥️ PCB Design
  
-Developed in KiCad with attention to:
- 
 | 📍 Layout | ⚡ Electrical | 🔧 Mechanical |
 | :-- | :-- | :-- |
 | Component placement and accessibility | Motor-current routing | Driver module replaceability |
 | ESP32 antenna clearance | Power and signal return paths | Connector positioning |
 | | Decoupling and noise reduction | Mounting hole placement |
  
-### ✨ Design Highlights
- 
-- 🔌 Socketed DRV8825 carrier
-- 🔩 Dedicated motor output terminal
-- 🔋 USB-C programming interface
-- 🔘 BOOT and RESET push buttons
-- 🧩 Expansion header for additional peripherals
-- 📐 Four M3 mounting holes
-- 🏷️ Clearly labelled connectors and interfaces
-- ⚠️ On-board silkscreen warning: *DO NOT CONNECT/DISCONNECT MOTOR WHILE POWERED!*
- 
-### 🖼️ Board Gallery
- 
-<div align="center">
-  <img src="Renders%20and%20Images/Stepper_Motor_Driver.png" width="88%" alt="Top view of the PCB"/>
-  <br/>
-  <sub><b>Top view</b>: component side with labelled connectors</sub>
-</div>
- 
-<br/>
- 
-<table>
-<tr>
-<td align="center" width="50%">
-  <img src="Renders%20and%20Images/Stepper_Motor_Driver_1.png" alt="Angled 3D view of the PCB"/>
-  <br/><sub><b>Angled 3D view</b></sub>
-</td>
-<td align="center" width="50%">
-  <img src="Renders%20and%20Images/Stepper_Motor_Driver_2.png" alt="Bottom view of the PCB"/>
-  <br/><sub><b>Bottom view</b>: routing and through-hole pads</sub>
-</td>
-</tr>
-</table>
- 
-### 🗺️ Connector Map
- 
-| Ref | Label | Function |
-| :-: | :-- | :-- |
-| `J1` | 24V | Main power input (+ / −) |
-| `J2` | MOTOR | 4-pin bipolar stepper motor output |
-| `J3` | LIMIT_MIN | Minimum limit switch (3-pin) |
-| `J4` | LIMIT_MAX | Maximum limit switch (3-pin) |
-| `J5` | EXPANSION | Header for additional peripherals |
-| `J6` | UART | 4-pin UART header |
-| `U1` | DRIVER | Socketed DRV8825 carrier |
-| `U4` | MCU | ESP32-WROOM-32E (antenna toward the board edge, over a copper keep-out) |
-| `SW1` / `BOOT1` | RESET / BOOT | Programming and reset buttons |
+**✨ Highlights:** socketed DRV8825 carrier · dedicated motor terminal · USB-C programming · BOOT and RESET buttons · expansion header · four M3 mounting holes · clearly labelled connectors
  
 ---
  
@@ -301,22 +318,33 @@ Developed in KiCad with attention to:
 | Check | Result | |
 | :-- | :-- | :-: |
 | **ERC** | 0 errors, 0 warnings | ✅ |
-| **DRC** | Findings present in supplied report | ⚠️ |
+| **DRC** | 1 violation + 5 footprint findings (all reported as warnings), 0 unconnected pads | ⚠️ |
 | **Schematic** | Designed | ✅ |
 | **PCB Layout** | Designed | ✅ |
 | **BOM** | Exported | ✅ |
 | **Gerber Outputs** | Generated | ✅ |
  
+<details>
+<summary><b>🔍 DRC findings in detail</b></summary>
+ 
+<br/>
+ 
+| Finding | Item | Note |
+| :-- | :-- | :-- |
+| `lib_footprint_mismatch` | `U4`, ESP32-WROOM-32E | Local footprint differs from the `RF_Module` library copy (excluded warning) |
+| `footprint_symbol_mismatch` | `U2`, SOIC-8-1EP | Footprint differs from the one given by the symbol (`DDA0008E_N`) |
+| `extra_footprint` ×4 | `MH1`–`MH4` | Mounting-hole footprints with no schematic symbol |
+ 
+Source reports: [`DRC.rpt`](Documentation/DRC.rpt) · [`ERC.rpt`](Documentation/ERC.rpt)
+ 
+</details>
+ 
 > [!CAUTION]
-> The design report records zero DRC errors, but the supplied DRC report contains **one reported violation and five footprint-related errors**. These discrepancies must be reviewed and resolved before manufacturing release.
->
-> CAD rule checks do not replace physical hardware validation.
+> Review and resolve these findings before manufacturing release. CAD rule checks do not replace physical hardware validation.
  
 ---
  
 ## 🚀 Roadmap
- 
-### Current Status
  
 | Stage | Status |
 | :-- | :-- |
@@ -331,8 +359,6 @@ Developed in KiCad with attention to:
 | Power Stage Validation | ![Pending](https://img.shields.io/badge/-Pending-orange?style=flat-square) |
 | Motor Testing | ![Pending](https://img.shields.io/badge/-Pending-orange?style=flat-square) |
 | Firmware Development | ![Planned](https://img.shields.io/badge/-Planned-blue?style=flat-square) |
- 
-### Path Forward
  
 ```mermaid
 flowchart LR
@@ -363,71 +389,132 @@ flowchart LR
 ## 📂 Repository Structure
  
 ```text
-ESP32-Single-Axis-Stepper-Motor-Driver/
+Single-Axis-Stepper-Motor-Driver/
+│
+├── 📁 assets/
+│   └── banner.svg
 │
 ├── 📁 Documentation/
-│   ├── BOM
-│   ├── ERC Report
-│   ├── DRC Report
-│   └── Circuit Documentation
+│   ├── Single-Axis-Stepper-Motor-Driver.csv   (BOM)
+│   ├── Single-Axis-Stepper-Motor-Driver.pdf   (schematic)
+│   ├── ERC.rpt
+│   └── DRC.rpt
 │
 ├── 📁 Hardware/
 │   ├── 📁 KiCad Project/
-│   │   ├── Project Configuration
-│   │   ├── Schematic
-│   │   └── PCB Layout
+│   │   ├── Single-Axis-Stepper-Motor-Driver.kicad_pro
+│   │   ├── Single-Axis-Stepper-Motor-Driver.kicad_sch
+│   │   └── Single-Axis-Stepper-Motor-Driver.kicad_pcb
 │   │
-│   └── 📁 Manufacturing/
-│       └── Gerber and Drill Files
+│   └── 📁 Gerbers/
+│       └── Gerber, drill and job files
 │
 ├── 📁 Renders and Images/
 │   ├── Stepper_Motor_Driver.png      (top view)
-│   ├── Stepper_Motor_Driver_1.png    (angled 3D view)
-│   └── Stepper_Motor_Driver_2.png    (bottom view)
+│   ├── Stepper_Motor_Driver 1.png    (angled 3D view)
+│   └── Stepper_Motor_Driver 2.png    (bottom view)
 │
 ├── 📘 Design Report.pdf
 └── 📄 README.md
 ```
  
----
+### 📥 Quick Links
  
-## 🛠️ Tools & Technologies
- 
-<div align="center">
- 
-<img src="https://img.shields.io/badge/KiCad-314CB0?style=for-the-badge&logo=kicad&logoColor=white" alt="KiCad"/>
-<img src="https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32"/>
-<img src="https://img.shields.io/badge/DRV8825-F5821F?style=for-the-badge" alt="DRV8825"/>
-<img src="https://img.shields.io/badge/PCB-Design-1F6FEB?style=for-the-badge" alt="PCB Design"/>
-<img src="https://img.shields.io/badge/Embedded-Systems-2EA043?style=for-the-badge" alt="Embedded Systems"/>
- 
-</div>
+| 📘 [Design Report](Design%20Report.pdf) | 📐 [Schematic PDF](Documentation/Single-Axis-Stepper-Motor-Driver.pdf) | 🧾 [BOM (CSV)](Documentation/Single-Axis-Stepper-Motor-Driver.csv) | 🏭 [Gerbers](Hardware/Gerbers) | 🖥️ [KiCad Project](Hardware/KiCad%20Project) |
+| :-: | :-: | :-: | :-: | :-: |
  
 ---
  
-## 📄 Project Documentation
+## 🛠️ Skills Demonstrated
  
-For the complete design methodology, component selection, schematic, PCB layout, power architecture and proposed hardware test plan:
+<table>
+<tr>
+<td valign="top" width="33%">
  
-<div align="center">
+**Embedded platforms**
  
-### [📘 Single-Axis Stepper Motor Driver: Design Report](Design%20Report.pdf)
+<img src="https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white"/>
+<img src="https://img.shields.io/badge/DRV8825-F5821F?style=flat-square"/>
+<img src="https://img.shields.io/badge/CH340C-090909?style=flat-square"/>
  
-</div>
+</td>
+<td valign="top" width="33%">
+ 
+**Design & circuits**
+ 
+<img src="https://img.shields.io/badge/KiCad-314CB0?style=flat-square&logo=kicad&logoColor=white"/>
+<img src="https://img.shields.io/badge/Schematic%20Design-090909?style=flat-square"/>
+<img src="https://img.shields.io/badge/PCB%20Layout-090909?style=flat-square"/>
+<img src="https://img.shields.io/badge/Power%20Design-090909?style=flat-square"/>
+ 
+</td>
+<td valign="top" width="33%">
+ 
+**Firmware (planned)**
+ 
+<img src="https://img.shields.io/badge/ESP--IDF-E7352C?style=flat-square&logo=espressif&logoColor=white"/>
+<img src="https://img.shields.io/badge/Embedded%20C%2FC%2B%2B-090909?style=flat-square"/>
+<img src="https://img.shields.io/badge/UART%20%7C%20I%C2%B2C-090909?style=flat-square"/>
+ 
+</td>
+</tr>
+</table>
  
 ---
  
 ## 👨‍💻 Author
  
-<div align="center">
+<table>
+<tr>
+<td align="center" width="200">
+  <img src="https://mohamedaslam2004.github.io/Mohamed-Aslam-H-Portfolio/assets/mohamed-aslam-portrait.webp" width="160" alt="Illustrated portrait of Mohamed Aslam H"/>
+</td>
+<td valign="middle">
  
-**Mohamed Aslam H**
+### Mohamed Aslam H
  
-B.E. Electrical and Electronics Engineering · 2027
+B.E. Electrical and Electronics Engineering · Sri Krishna College of Technology, Coimbatore · 2027
  
-*Embedded Systems · Firmware Development · Electronics Design · Robotics · Intelligent Hardware*
+Focused on **firmware, embedded systems, robotics and drones**. I like turning ideas into working hardware: low-level code, sensors and actuators, and testing how a system behaves in the real world.
  
-</div>
+<a href="https://mohamedaslam2004.github.io/Mohamed-Aslam-H-Portfolio/"><img src="https://img.shields.io/badge/Portfolio-090909?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio"/></a>
+<a href="https://github.com/MohamedAslam2004"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+<a href="https://www.linkedin.com/in/mdaslamh/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="mailto:mohamed2004aslam@gmail.com"><img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/></a>
+<a href="https://mohamedaslam2004.github.io/Mohamed-Aslam-H-Portfolio/assets/mohamed-aslam-resume.pdf"><img src="https://img.shields.io/badge/Resume-PDF-E7352C?style=for-the-badge" alt="Resume"/></a>
+ 
+</td>
+</tr>
+</table>
+ 
+### 🔗 More from my portfolio
+ 
+<table>
+<tr>
+<td width="50%" valign="top">
+ 
+**⚡ Smart Energy Meter**
+ 
+ESP32-based monitor for live voltage, current, power and energy, with readings sent to a Firebase dashboard.
+ 
+`ESP32` `ESP-IDF` `FreeRTOS` `Firebase`
+ 
+[View source on GitHub ↗](https://github.com/MohamedAslam2004/Smart-Energy-Monitor-Node-ESP32)
+ 
+</td>
+<td width="50%" valign="top">
+ 
+**💧 Infusion Monitor & Control**
+ 
+ESP32 system that monitors fluid level and regulates flow through a servo loop, with MQTT and Node-RED alerts.
+ 
+`ESP32` `HX711` `MQTT` `Node-RED`
+ 
+[See it in the portfolio ↗](https://mohamedaslam2004.github.io/Mohamed-Aslam-H-Portfolio/#projects)
+ 
+</td>
+</tr>
+</table>
  
 ---
  
